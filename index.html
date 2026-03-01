@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exercițiu: Încărcare soluții – Olimpiada de Informatică</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#0f1731;
+      --panel2:#121c3a;
+      --text:#e8ecff;
+      --muted:#aab3d6;
+      --accent:#7aa2ff;
+      --good:#4cd964;
+      --bad:#ff3b30;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --radius2: 12px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 20% 10%, rgba(122,162,255,.20), transparent 55%),
+                  radial-gradient(900px 500px at 80% 20%, rgba(76,217,100,.10), transparent 60%),
+                  var(--bg);
+      min-height:100vh;
+    }
+
+    .app{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      min-height:100vh;
+    }
+
+    .sidebar{
+      padding:18px;
+      background: linear-gradient(180deg, rgba(15,23,49,.95), rgba(12,18,36,.95));
+      border-right: 1px solid var(--border);
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:14px 14px;
+      border:1px solid var(--border);
+      background: rgba(18,28,58,.60);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom:14px;
+    }
+    .dot{
+      width:12px;height:12px;border-radius:50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(122,162,255,.14);
+    }
+    .brand h1{
+      font-size:15px;
+      margin:0;
+      letter-spacing:.2px;
+    }
+    .brand p{
+      margin:2px 0 0;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .card{
+      border:1px solid var(--border);
+      background: rgba(18,28,58,.60);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .cardHeader{
+      padding:14px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      border-bottom:1px solid var(--border);
+      background: rgba(15,23,49,.35);
+    }
+
+    .cardHeader strong{ font-size:13px; }
+    .pill{
+      font-size:11px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      color:var(--muted);
+      background: rgba(0,0,0,.15);
+      white-space:nowrap;
+    }
+
+    .cardBody{ padding:14px; display:grid; gap:10px; }
+
+    .btn{
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:12px 12px;
+      border-radius: var(--radius2);
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      cursor:pointer;
+      transition: transform .05s ease, background .15s ease, border-color .15s ease;
+      text-decoration:none;
+      user-select:none;
+    }
+    .btn:hover{ background: rgba(122,162,255,.10); border-color: rgba(122,162,255,.35); }
+    .btn:active{ transform: translateY(1px); }
+
+    .btn small{ color:var(--muted); font-size:12px; }
+
+    .btnRow{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+    }
+
+    .uploadWrap{
+      display:grid;
+      gap:8px;
+      padding:10px;
+      border-radius: var(--radius2);
+      border:1px dashed rgba(255,255,255,.18);
+      background: rgba(0,0,0,.12);
+    }
+
+    .uploadTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    input[type=file]{
+      position:absolute;
+      left:-9999px;
+      width:1px;
+      height:1px;
+      opacity:0;
+    }
+
+    .hint{ color:var(--muted); font-size:12px; line-height:1.35; }
+
+    .main{
+      padding:22px;
+      display:grid;
+      place-items:start;
+    }
+
+    .content{
+      width:min(980px, 100%);
+      display:grid;
+      gap:14px;
+    }
+
+    .hero{
+      padding:18px;
+      border:1px solid var(--border);
+      background: rgba(18,28,58,.45);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero h2{ margin:0 0 6px; font-size:18px; }
+    .hero p{ margin:0; color:var(--muted); line-height:1.5; }
+
+    .statusGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+
+    .statusCard{
+      padding:14px;
+      border:1px solid var(--border);
+      background: rgba(18,28,58,.45);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .statusCard h3{ margin:0 0 10px; font-size:14px; }
+
+    .row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:10px 10px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.12);
+      margin-top:10px;
+    }
+
+    .badge{
+      font-size:11px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      color:var(--muted);
+      background: rgba(255,255,255,.04);
+    }
+
+    .badge.good{ color: #0b1020; background: rgba(76,217,100,.90); border-color: rgba(76,217,100,.35); }
+    .badge.bad{ color: #0b1020; background: rgba(255,59,48,.90); border-color: rgba(255,59,48,.35); }
+
+    .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+
+    .footerTip{
+      color: var(--muted);
+      font-size:12px;
+      padding:12px 14px;
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(0,0,0,.10);
+    }
+
+    @media (max-width: 880px){
+      .app{ grid-template-columns: 1fr; }
+      .sidebar{ border-right:none; border-bottom:1px solid var(--border); }
+      .statusGrid{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- STÂNGA: MENIU -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="dot" aria-hidden="true"></div>
+        <div>
+          <h1>OI Practice — Încărcare soluții</h1>
+          <p>Elevii exersează descărcarea enunțurilor și încărcarea fișierelor <span class="mono">.cpp</span></p>
+        </div>
+      </div>
+
+      <section class="card" aria-label="Problema 1">
+        <div class="cardHeader">
+          <strong>Problema 1</strong>
+          <span class="pill" id="p1Pill">neîncărcat</span>
+        </div>
+        <div class="cardBody">
+          <!-- Buton 1: descărcare enunț -->
+          <a class="btn" id="p1Download" download="problema1_enunt.txt" href="#">
+            <span>Descarcă enunțul</span>
+            <small>TXT (demo)</small>
+          </a>
+
+          <!-- Buton 2: încărcare .cpp -->
+          <div class="uploadWrap">
+            <div class="uploadTop">
+              <button class="btn" type="button" id="p1UploadBtn">
+                <span>Încarcă fișier <span class="mono">.cpp</span></span>
+                <small>Alege fișier</small>
+              </button>
+              <input id="p1File" type="file" accept=".cpp,text/x-c++src" />
+            </div>
+            <div class="hint" id="p1Hint">Se acceptă doar fișiere cu extensia <span class="mono">.cpp</span>. Pagina nu trimite pe internet — doar simulează încărcarea.</div>
+          </div>
+        </div>
+      </section>
+
+      <div style="height:12px"></div>
+
+      <section class="card" aria-label="Problema 2">
+        <div class="cardHeader">
+          <strong>Problema 2</strong>
+          <span class="pill" id="p2Pill">neîncărcat</span>
+        </div>
+        <div class="cardBody">
+          <!-- Buton 3: descărcare enunț -->
+          <a class="btn" id="p2Download" download="problema2_enunt.txt" href="#">
+            <span>Descarcă enunțul</span>
+            <small>TXT (demo)</small>
+          </a>
+
+          <!-- Buton 4: încărcare .cpp -->
+          <div class="uploadWrap">
+            <div class="uploadTop">
+              <button class="btn" type="button" id="p2UploadBtn">
+                <span>Încarcă fișier <span class="mono">.cpp</span></span>
+                <small>Alege fișier</small>
+              </button>
+              <input id="p2File" type="file" accept=".cpp,text/x-c++src" />
+            </div>
+            <div class="hint" id="p2Hint">Tips: folosește nume de fișier relevante (ex: <span class="mono">p2.cpp</span>).</div>
+          </div>
+        </div>
+      </section>
+
+      <div style="height:14px"></div>
+      <div class="footerTip">
+        <strong>Profesor:</strong> poți înlocui enunțurile demo cu fișiere reale (PDF/TXT) modificând linkurile din cod.
+      </div>
+    </aside>
+
+    <!-- DREAPTA: PANOU DE STATUS -->
+    <main class="main">
+      <div class="content">
+        <section class="hero">
+          <h2>Panou elev</h2>
+          <p>
+            Alege problema din meniul din stânga: descarcă enunțul, apoi încarcă soluția în C++.
+            După selectare, pagina afișează numele fișierului și marchează dacă extensia este corectă.
+          </p>
+        </section>
+
+        <section class="statusGrid" aria-label="Status încărcări">
+          <div class="statusCard">
+            <h3>Problema 1 — status</h3>
+            <div class="row">
+              <div>
+                <div class="hint">Fișier selectat</div>
+                <div class="mono" id="p1Name">—</div>
+              </div>
+              <span class="badge" id="p1Badge">Aștept fișier</span>
+            </div>
+            <div class="row">
+              <div>
+                <div class="hint">Ultima acțiune</div>
+                <div id="p1Action">—</div>
+              </div>
+              <span class="badge" id="p1Size">—</span>
+            </div>
+          </div>
+
+          <div class="statusCard">
+            <h3>Problema 2 — status</h3>
+            <div class="row">
+              <div>
+                <div class="hint">Fișier selectat</div>
+                <div class="mono" id="p2Name">—</div>
+              </div>
+              <span class="badge" id="p2Badge">Aștept fișier</span>
+            </div>
+            <div class="row">
+              <div>
+                <div class="hint">Ultima acțiune</div>
+                <div id="p2Action">—</div>
+              </div>
+              <span class="badge" id="p2Size">—</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="statusCard" aria-label="Reguli de exersare">
+          <h3>Reguli (ca pe platformele de concurs)</h3>
+          <ul class="hint" style="margin:0; padding-left:18px; line-height:1.6">
+            <li>Încarcă <span class="mono">.cpp</span> pentru fiecare problemă, separat.</li>
+            <li>Verifică numele fișierului și extensia înainte de „Submit” (aici doar simulăm).</li>
+            <li>După selecție, poți schimba fișierul oricând.</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    // ====== ENUNȚURI DEMO (poți înlocui cu PDF/TXT reale) ======
+    // Pentru a pune un fișier real, schimbă href-urile la p1Download/p2Download
+    // Exemplu: document.getElementById('p1Download').href = 'enunt_p1.pdf';
+
+    const p1Statement = `Problema 1 (DEMO)\n\nCerință: Scrie un program care citește N și afișează suma numerelor de la 1 la N.\n\nIntrare: N\nIeșire: suma\n\nObservație: acesta este doar un enunț demo. Înlocuiește-l cu enunțul real.`;
+
+    const p2Statement = `Problema 2 (DEMO)\n\nCerință: Se dă un șir de N numere. Afișează maximul.\n\nIntrare: N și șirul\nIeșire: maximul\n\nObservație: acesta este doar un enunț demo. Înlocuiește-l cu enunțul real.`;
+
+    function makeDownloadDataUrl(text){
+      const blob = new Blob([text], {type: 'text/plain;charset=utf-8'});
+      return URL.createObjectURL(blob);
+    }
+
+    const p1Download = document.getElementById('p1Download');
+    const p2Download = document.getElementById('p2Download');
+    p1Download.href = makeDownloadDataUrl(p1Statement);
+    p2Download.href = makeDownloadDataUrl(p2Statement);
+
+    // ====== UTIL ======
+    function bytesToHuman(bytes){
+      if (!Number.isFinite(bytes)) return '—';
+      const units = ['B','KB','MB','GB'];
+      let i = 0;
+      let v = bytes;
+      while (v >= 1024 && i < units.length - 1){
+        v /= 1024;
+        i++;
+      }
+      const rounded = (i === 0) ? String(Math.round(v)) : v.toFixed(1);
+      return `${rounded} ${units[i]}`;
+    }
+
+    function isCppFile(file){
+      if (!file) return false;
+      const name = (file.name || '').toLowerCase();
+      return name.endsWith('.cpp');
+    }
+
+    function setStatus(problem, {file, actionText}){
+      const nameEl = document.getElementById(`${problem}Name`);
+      const badgeEl = document.getElementById(`${problem}Badge`);
+      const sizeEl = document.getElementById(`${problem}Size`);
+      const actionEl = document.getElementById(`${problem}Action`);
+      const pillEl = document.getElementById(`${problem}Pill`);
+
+      if (!file){
+        nameEl.textContent = '—';
+        sizeEl.textContent = '—';
+        actionEl.textContent = actionText || '—';
+        badgeEl.textContent = 'Aștept fișier';
+        badgeEl.className = 'badge';
+        pillEl.textContent = 'neîncărcat';
+        return;
+      }
+
+      nameEl.textContent = file.name;
+      sizeEl.textContent = bytesToHuman(file.size);
+      actionEl.textContent = actionText || 'Fișier selectat';
+
+      const ok = isCppFile(file);
+      if (ok){
+        badgeEl.textContent = 'Extensie OK (.cpp)';
+        badgeEl.className = 'badge good';
+        pillEl.textContent = 'gata';
+      } else {
+        badgeEl.textContent = 'Greșit! Accept doar .cpp';
+        badgeEl.className = 'badge bad';
+        pillEl.textContent = 'verifică';
+      }
+    }
+
+    function wireUploader(problem){
+      const uploadBtn = document.getElementById(`${problem}UploadBtn`);
+      const input = document.getElementById(`${problem}File`);
+
+      uploadBtn.addEventListener('click', () => input.click());
+
+      input.addEventListener('change', () => {
+        const file = input.files && input.files[0];
+        setStatus(problem, {file, actionText: 'Ai ales un fișier'});
+
+        // opțional: "simulăm" că platforma citește doar primele caractere
+        // ca să fie mai realist; NU trimite nicăieri.
+        if (file){
+          const reader = new FileReader();
+          reader.onload = () => {
+            const text = String(reader.result || '');
+            const looksLikeCpp = /#include\s*<|using\s+namespace\s+std|int\s+main\s*\(/.test(text);
+            const hint = document.getElementById(`${problem}Hint`);
+            if (looksLikeCpp && isCppFile(file)){
+              hint.textContent = 'Pare un fișier C++ valid (detectat câteva pattern-uri comune).';
+            } else if (isCppFile(file)){
+              hint.textContent = 'Fișier .cpp selectat. (Nu am putut detecta rapid pattern-uri C++ — e OK dacă e gol sau are alt stil.)';
+            } else {
+              hint.textContent = 'Atenție: extensie greșită. Redenumește sau alege un fișier .cpp.';
+            }
+          };
+          // Citim doar o bucată mică din fișier pentru viteză
+          const slice = file.slice(0, 64 * 1024);
+          reader.readAsText(slice);
+        }
+      });
+    }
+
+    wireUploader('p1');
+    wireUploader('p2');
+
+    // Inițial
+    setStatus('p1', {file:null, actionText:'—'});
+    setStatus('p2', {file:null, actionText:'—'});
+  </script>
+</body>
+</html>
